@@ -152,9 +152,10 @@ export default function Hero({
 
   return (
     <section
-      onClick={handlePlayVideo}
-      className="relative flex min-h-[680px] w-full cursor-pointer flex-col overflow-hidden bg-[#0F1B30] text-center text-white sm:min-h-[760px] lg:min-h-[100svh]"
-    >
+  onClick={handlePlayVideo}
+  className="relative flex h-[600px] w-full cursor-pointer flex-col overflow-hidden bg-[#0F1B30] text-center text-white"
+>
+
       {/* Background Video */}
       <video
         ref={videoRef}
