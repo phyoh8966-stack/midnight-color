@@ -47,14 +47,14 @@ export default function GoldParticles() {
           {p.isStar ? (
             <span
               style={{ fontSize: `${p.size + 4}px` }}
-              className="block select-none text-[var(--theme-accent)] drop-shadow-[0_0_6px_rgba(212,175,55,0.65)]"
+              className="block select-none text-[#D6E0EE] drop-shadow-[0_0_6px_rgba(192,202,216,0.75)]"
             >
               ✦
             </span>
           ) : (
             <span
               style={{ width: `${p.size}px`, height: `${p.size}px` }}
-              className="block rounded-full bg-gradient-to-br from-amber-200 via-[var(--theme-accent)] to-amber-600 shadow-[0_0_8px_rgba(212,175,55,0.7)]"
+              className="block rounded-full bg-gradient-to-br from-[#FFFFFF] via-[#D6E0EE] to-[#98A8BE] shadow-[0_0_8px_rgba(192,202,216,0.8)]"
             />
           )}
         </motion.div>

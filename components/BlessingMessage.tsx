@@ -87,32 +87,45 @@ export default function BlessingMessage() {
   };
 
   return (
-    <section className="relative py-20 px-5 sm:px-8">
-      <div className="mx-auto max-w-2xl">
+    <section
+      id="blessings"
+      className="relative overflow-hidden bg-[#0E1728] px-4 py-20 sm:px-8 sm:py-28"
+    >
+      <div className="relative z-10 mx-auto max-w-2xl">
         {/* Section Header */}
-        <div className="mb-10 text-center">
-          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-stone-300/70 bg-white/70 px-4 py-1 text-[10px] uppercase tracking-[0.28em] text-stone-600">
-            <Sparkles className="h-3 w-3 text-[var(--theme-accent)]" />
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mb-10 text-center"
+        >
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#C0CAD8]/40 bg-[#152238]/75 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#D6E0EE]">
+            <Sparkles className="h-3 w-3 text-[#C0CAD8]" />
             <span>BLESSING MESSAGES</span>
           </div>
-          <h2 className="font-serif text-3xl italic text-[var(--theme-ink)] sm:text-4xl">
-            {lang === "mm" ? "မင်္ဂလာဆုတောင်းစကားများ" : "Warm Wishes & Blessings"}
+          <h2 className="font-display mt-2 text-3xl font-light italic tracking-wide text-[#FFFDF7] sm:text-5xl">
+            {lang === "mm" ? "မင်္ဂလာဆုတောင်းစကားများ" : "Wedding Blessings"}
           </h2>
-          <p className="mt-2.5 text-xs leading-relaxed text-stone-500 sm:text-sm">
+          <p className="mt-2.5 text-xs leading-relaxed text-[#D6E0EE]/85 sm:text-sm">
             {lang === "mm"
               ? "မင်္ဂလာမောင်နှံအတွက် အမှတ်တရ ဆုတောင်းစကားလေးများ ရေးသားပေးပို့နိုင်ပါသည်"
               : "Leave a heartfelt note or blessing for the newlyweds"}
           </p>
-        </div>
+        </motion.div>
 
         {/* Wish Input Form */}
-        <form
+        <motion.form
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.75 }}
           onSubmit={handleSubmit}
-          className="mb-10 rounded-2xl border border-stone-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-sm sm:p-8"
+          className="mb-10 rounded-3xl border border-[#C0CAD8]/40 bg-[#152238]/85 p-6 shadow-xl backdrop-blur-md sm:p-8"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-[#C0CAD8]">
                 {lang === "mm" ? "အမည် *" : "Your Name *"}
               </label>
               <input
@@ -121,26 +134,28 @@ export default function BlessingMessage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={lang === "mm" ? "ဥပမာ - မောင်မောင်" : "Enter your name"}
-                className="w-full rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-2.5 text-sm text-stone-800 outline-none transition focus:border-[var(--theme-accent)] focus:bg-white"
+                className="w-full rounded-xl border border-[#C0CAD8]/30 bg-[#101B2E]/80 px-4 py-2.5 text-sm text-[#F4F6F9] placeholder-[#98A8BE]/60 outline-none transition focus:border-[#FFFDF7]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-stone-500">
+              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-[#C0CAD8]">
                 {lang === "mm" ? "တော်စပ်ပုံ / အဖွဲ့" : "Relationship (Optional)"}
               </label>
               <input
                 type="text"
                 value={relation}
                 onChange={(e) => setRelation(e.target.value)}
-                placeholder={lang === "mm" ? "ဥပမာ - သတို့သားသူငယ်ချင်း" : "e.g. Family, Friend"}
-                className="w-full rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-2.5 text-sm text-stone-800 outline-none transition focus:border-[var(--theme-accent)] focus:bg-white"
+                placeholder={
+                  lang === "mm" ? "ဥပမာ - သတို့သားသူငယ်ချင်း" : "e.g. Family, Friend"
+                }
+                className="w-full rounded-xl border border-[#C0CAD8]/30 bg-[#101B2E]/80 px-4 py-2.5 text-sm text-[#F4F6F9] placeholder-[#98A8BE]/60 outline-none transition focus:border-[#FFFDF7]"
               />
             </div>
           </div>
 
           <div className="mt-4">
-            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-stone-500">
+            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-[#C0CAD8]">
               {lang === "mm" ? "ဆုတောင်းစကား *" : "Blessing Message *"}
             </label>
             <textarea
@@ -153,35 +168,37 @@ export default function BlessingMessage() {
                   ? "မင်္ဂလာမောင်နှံအတွက် ဆုတောင်းစကား ရေးသားပါ..."
                   : "Write your wishes for Shin Thant & Aye Myat..."
               }
-              className="w-full rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3 text-sm text-stone-800 outline-none transition focus:border-[var(--theme-accent)] focus:bg-white"
+              className="w-full resize-y rounded-xl border border-[#C0CAD8]/30 bg-[#101B2E]/80 px-4 py-3 text-sm text-[#F4F6F9] placeholder-[#98A8BE]/60 outline-none transition focus:border-[#FFFDF7]"
             />
           </div>
 
-          <div className="mt-5 flex items-center justify-between gap-4">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
             {submitted ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                <Heart className="h-3.5 w-3.5 fill-emerald-600 text-emerald-600" />
-                {lang === "mm" ? "ဆုတောင်းစကား ပေးပို့ပြီးပါပြီ" : "Thank you for your blessing!"}
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+                <Heart className="h-3.5 w-3.5 fill-emerald-300 text-emerald-300" />
+                {lang === "mm"
+                  ? "ဆုတောင်းစကား ပေးပို့ပြီးပါပြီ"
+                  : "Thank you for your blessing!"}
               </span>
             ) : (
-              <span className="text-[11px] text-stone-400">
-                {wishes.length} {lang === "mm" ? "ခု ရေးသားထားပါသည်" : "blessings shared"}
+              <span className="text-[11px] text-[#98A8BE]">
+                {wishes.length}{" "}
+                {lang === "mm" ? "ခု ရေးသားထားပါသည်" : "blessings shared"}
               </span>
             )}
 
             <button
               type="submit"
-              style={{ backgroundColor: "var(--theme-accent)" }}
-              className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-medium uppercase tracking-widest text-white shadow-sm transition hover:opacity-90 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full border border-[#C0CAD8]/70 bg-gradient-to-r from-[#1D2F4D] via-[#263C61] to-[#1D2F4D] px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#FFFDF7] shadow-md transition hover:scale-[1.03] hover:border-[#FFFDF7] active:scale-95"
             >
               <Send className="h-3.5 w-3.5" />
               <span>{lang === "mm" ? "ဆုတောင်းပို့မည်" : "Send Wish"}</span>
             </button>
           </div>
-        </form>
+        </motion.form>
 
-        {/* Wishes Feed */}
-        <div className="max-h-[420px] space-y-3.5 overflow-y-auto pr-1">
+        {/* Wishes Feed (ကတ်တစ်ခုချင်းစီရဲ့ နောက်ခံမှာ blessing-bg.jpg ပေါ်မယ်) */}
+        <div className="max-h-[520px] space-y-4 overflow-y-auto pr-1">
           <AnimatePresence initial={false}>
             {wishes.map((item) => (
               <motion.div
@@ -189,22 +206,34 @@ export default function BlessingMessage() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="rounded-2xl border border-stone-200/70 bg-white/80 p-5 shadow-xs backdrop-blur-xs"
+                style={{
+                  backgroundImage: "url('/blessing-bg.jpg')",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+                className="relative overflow-hidden rounded-2xl border border-[#C0CAD8]/45 px-8 py-6 shadow-[0_10px_28px_rgba(0,0,0,0.4)] sm:px-14 sm:py-7"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="font-serif text-base font-semibold text-stone-800">
+                {/* စာသားပိုကြည်စေဖို့ အလယ်မှာ မှောင်လွှာဖျော့ဖျော့လေး အုပ်ထား */}
+                <div className="pointer-events-none absolute inset-0 bg-[#0B1628]/45" />
+
+                <div className="relative z-10 text-center">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <span className="font-serif text-base font-semibold tracking-wide text-[#FFFDF7] sm:text-lg">
                       {item.name}
                     </span>
-                    <span className="rounded-full bg-[var(--theme-soft)] px-2.5 py-0.5 text-[10px] font-medium text-stone-600">
+                    <span className="rounded-full border border-[#C0CAD8]/40 bg-[#152238]/80 px-2.5 py-0.5 text-[10px] font-medium text-[#D6E0EE]">
                       {item.relation}
                     </span>
                   </div>
-                  <span className="text-[10px] text-stone-400">{item.time}</span>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#F4F6F9] sm:text-[15px] sm:leading-7">
+                    “{item.message}”
+                  </p>
+
+                  <p className="mt-2 text-[10px] tracking-wider text-[#C0CAD8]/80">
+                    {item.time}
+                  </p>
                 </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
-                  {item.message}
-                </p>
               </motion.div>
             ))}
           </AnimatePresence>

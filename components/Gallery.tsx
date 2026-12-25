@@ -1,348 +1,312 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  BookOpen,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  Expand,
-  Images,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, X, ZoomIn } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
 const photos = [
-  { src: "/gallery-1.jpg", alt: "Wedding Memory 1", span: "col-span-2 row-span-2" },
-  { src: "/gallery-2.jpg", alt: "Wedding Memory 2", span: "col-span-1 row-span-1" },
-  { src: "/gallery-3.jpg", alt: "Wedding Memory 3", span: "col-span-1 row-span-1" },
-  { src: "/gallery-4.jpg", alt: "Wedding Memory 4", span: "col-span-1 row-span-2" },
-  { src: "/gallery-5.jpg", alt: "Wedding Memory 5", span: "col-span-1 row-span-1" },
-  { src: "/gallery-6.jpg", alt: "Wedding Memory 6", span: "col-span-2 row-span-1" },
-  { src: "/gallery-7.jpg", alt: "Wedding Memory 7", span: "col-span-1 row-span-1" },
-  { src: "/gallery-8.jpg", alt: "Wedding Memory 8", span: "col-span-1 row-span-2" },
-  { src: "/gallery-9.jpg", alt: "Wedding Memory 9", span: "col-span-1 row-span-1" },
-  { src: "/gallery-10.jpg", alt: "Wedding Memory 10", span: "col-span-2 row-span-1" },
+  {
+    src: "/gallery-1.jpg",
+    titleMm: "ပထမဆုံး အမှတ်တရ",
+    titleEn: "Where It All Began",
+    captionMm: "တစ်သက်တာ အမှတ်ရနေမယ့် အလှဆုံး နေ့ရက်လေး",
+    captionEn: "The beginning of our forever story",
+  },
+  {
+    src: "/gallery-2.jpg",
+    titleMm: "ချစ်ခြင်း၏ အလင်းရောင်",
+    titleEn: "Written in the Stars",
+    captionMm: "နှစ်ဦးသား လက်တွဲခဲ့ကြတဲ့ ကြည်နူးဖွယ် အခိုက်အတန့်",
+    captionEn: "Every moment beside you feels like magic",
+  },
+  {
+    src: "/gallery-3.jpg",
+    titleMm: "နွေးထွေးသော အပြုံးများ",
+    titleEn: "Quiet Moments Together",
+    captionMm: "တစ်ဦးအပေါ်တစ်ဦး နားလည်မှုနှင့် မေတ္တာ",
+    captionEn: "Simple joy in each other’s company",
+  },
+  {
+    src: "/gallery-4.jpg",
+    titleMm: "ထာဝရ ကတိသစ္စာ",
+    titleEn: "Forever & Always",
+    captionMm: "ရှေ့ဆက်မယ့် ဘဝခရီးအတွက် အခိုင်မာဆုံး ကတိ",
+    captionEn: "Hand in hand into our new chapter",
+  },
+  {
+    src: "/gallery-5.jpg",
+    titleMm: "အချစ်၏ ပုံရိပ်",
+    titleEn: "Timeless Love",
+    captionMm: "အချိန်ကာလတွေ ပြောင်းလဲလည်း မပြောင်းလဲမယ့် မေတ္တာ",
+    captionEn: "A love that grows deeper every day",
+  },
+  {
+    src: "/gallery-6.jpg",
+    titleMm: "အိပ်မက်များ၏ အစ",
+    titleEn: "Our Shared Dream",
+    captionMm: "အတူတူ တည်ဆောက်မယ့် မိသားစုဘဝသစ်လေး",
+    captionEn: "Building a lifetime of memories together",
+  },
+  {
+    src: "/gallery-7.jpg",
+    titleMm: "ပျော်ရွှင်ဖွယ် အခိုက်အတန့်",
+    titleEn: "Golden Memories",
+    captionMm: "ရယ်မောသံတွေနဲ့ ပြည့်နှက်နေတဲ့ နေ့ရက်များ",
+    captionEn: "Laughter that fills our hearts",
+  },
+  {
+    src: "/gallery-8.jpg",
+    titleMm: "နှလုံးသားချင်း နီးစပ်မှု",
+    titleEn: "Two Souls, One Heart",
+    captionMm: "တစ်ဦးကိုတစ်ဦး အမြဲအားပေးရပ်တည်ပေးမယ်",
+    captionEn: "Always my favorite place to be",
+  },
+  {
+    src: "/gallery-9.jpg",
+    titleMm: "မင်္ဂလာအကြို မှတ်တမ်း",
+    titleEn: "Counting Down the Days",
+    captionMm: "မကြာမီ ရောက်ရှိလာတော့မယ့် အလှဆုံးနေ့ရက်",
+    captionEn: "Excited for our wedding celebration",
+  },
+  {
+    src: "/gallery-10.jpg",
+    titleMm: "အဆုံးမဲ့ မေတ္တာ",
+    titleEn: "Endless Love",
+    captionMm: "ဒီနေ့မှစ၍ ထာဝရတိုင်အောင်",
+    captionEn: "Today, tomorrow, and forever",
+  },
 ];
 
 export default function Gallery() {
   const { lang } = useLanguage();
-  const [active, setActive] = useState<number | null>(null);
-  const [isAlbumOpen, setIsAlbumOpen] = useState(false);
-  const touchStartX = useRef<number | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  function move(direction: number) {
-    setActive((current) =>
-      current === null ? null : (current + direction + photos.length) % photos.length
+  const closeLightbox = () => setSelectedIndex(null);
+
+  const showPrev = () =>
+    setSelectedIndex((prev) =>
+      prev === null ? null : prev === 0 ? photos.length - 1 : prev - 1
     );
-  }
+
+  const showNext = () =>
+    setSelectedIndex((prev) =>
+      prev === null ? null : prev === photos.length - 1 ? 0 : prev + 1
+    );
 
   useEffect(() => {
-    if (active === null) return;
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setActive(null);
-      if (event.key === "ArrowRight") move(1);
-      if (event.key === "ArrowLeft") move(-1);
-    }
-    window.addEventListener("keydown", onKeyDown);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+    if (selectedIndex === null) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
     };
-  }, [active]);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (diff > 45) move(1);
-    else if (diff < -45) move(-1);
-    touchStartX.current = null;
-  };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [selectedIndex]);
 
   return (
     <section
       id="gallery"
-      className="overflow-hidden bg-[var(--theme-page)] px-4 py-20 sm:px-8 sm:py-28"
+      className="relative overflow-hidden bg-[#0E1728] px-4 py-20 sm:px-6 sm:py-28"
     >
-      <div className="mx-auto max-w-5xl">
-        {/* Section Header */}
+      {/* Background Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-24 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[#243B61]/30 blur-[130px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl">
+        {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-12 text-center"
+          className="mb-14 text-center sm:mb-16"
         >
-          <p className="section-kicker inline-flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
-            <span>A FEW FAVORITE MOMENTS</span>
+          <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.32em] text-[#C0CAD8]">
+            <Sparkles className="h-3.5 w-3.5 text-[#D6E0EE]" />
+            <span>PRE-WEDDING PHOTO BOOK</span>
           </p>
-          <h2 className="font-display mt-3 text-4xl font-light text-[var(--theme-ink)] sm:text-6xl">
-            Our Memories
+          <h2 className="font-display mt-3 text-3xl font-light tracking-wide text-[#F4F6F9] sm:text-5xl">
+            {lang === "mm" ? "မင်္ဂလာအကြို အမှတ်တရ စာအုပ်" : "Our Photo Album"}
           </h2>
-          {lang === "mm" && (
-            <p className="mt-2 text-xs tracking-wide text-stone-500 sm:text-sm">
-              မောင်နှံတို့၏ အမှတ်တရ ပုံရိပ်လွှာများ
-            </p>
-          )}
-          <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-            <span className="h-[1px] w-10 bg-[var(--theme-accent)]/50" />
-            <span className="text-[10px] text-[var(--theme-accent)]">✦</span>
-            <span className="h-[1px] w-10 bg-[var(--theme-accent)]/50" />
+          <p className="mt-2.5 text-xs tracking-wide text-[#98A8BE] sm:text-sm">
+            {lang === "mm"
+              ? "ပုံလေးများကို နှိပ်၍ အကြီးချဲ့ကြည့်နိုင်ပါသည်"
+              : "Tap any memory to view full screen"}
+          </p>
+          <div className="mx-auto mt-5 flex items-center justify-center gap-3">
+            <span className="h-[1px] w-12 bg-[#C0CAD8]/40" />
+            <span className="text-[10px] text-[#C0CAD8]">◆</span>
+            <span className="h-[1px] w-12 bg-[#C0CAD8]/40" />
           </div>
         </motion.div>
 
-        {/* ================= VVIP 3D STACKED ALBUM COVER ================= */}
-        <div className="mx-auto max-w-xl pt-4">
-          <div className="relative">
-            {/* အနောက်ဘယ်ဘက် စောင်းထွက်နေသော ဓာတ်ပုံကတ် */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-3 top-4 hidden h-56 w-44 -rotate-6 overflow-hidden rounded-2xl border-4 border-white bg-stone-100 shadow-md transition-transform duration-500 sm:block"
-            >
-              <img src={photos[1].src} alt="" className="h-full w-full object-cover opacity-90" />
+        {/* Soft Feathered Featured Cover Photo (ပုံဘေးအနားသားတွေ နူးညံ့စွာ ပျောက်ဝင်နေမယ်) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.85 }}
+          onClick={() => setSelectedIndex(0)}
+          className="group relative mx-auto mb-16 max-w-2xl cursor-pointer text-center"
+        >
+          <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden">
+            <img
+              src={photos[0].src}
+              alt={photos[0].titleEn}
+              className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 68% 68% at 50% 48%, black 52%, transparent 98%)",
+                maskImage:
+                  "radial-gradient(ellipse 68% 68% at 50% 48%, black 52%, transparent 98%)",
+              }}
+            />
+            <div className="pointer-events-none absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#0E1728]/70 text-[#F4F6F9] opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
+              <ZoomIn className="h-4 w-4" />
             </div>
-
-            {/* အနောက်ညာဘက် စောင်းထွက်နေသော ဓာတ်ပုံကတ် */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-3 top-4 hidden h-56 w-44 rotate-6 overflow-hidden rounded-2xl border-4 border-white bg-stone-100 shadow-md transition-transform duration-500 sm:block"
-            >
-              <img src={photos[2].src} alt="" className="h-full w-full object-cover opacity-90" />
-            </div>
-
-            {/* အလယ်ဗဟို VVIP Album Cover Card */}
-            <button
-              type="button"
-              aria-expanded={isAlbumOpen}
-              aria-controls="gallery-photos"
-              onClick={() => setIsAlbumOpen((open) => !open)}
-              className="group relative z-10 w-full overflow-hidden rounded-3xl border-2 border-[var(--theme-accent)]/60 bg-[var(--theme-surface)] p-2.5 text-left shadow-lg transition-all duration-500 hover:-translate-y-1 hover:border-[var(--theme-accent)] hover:shadow-xl"
-            >
-              {/* အတွင်းဘောင် လိုင်းပါး */}
-              <div className="overflow-hidden rounded-2xl border border-[var(--theme-accent)]/30">
-                {/* Cover Photo */}
-                <div className="relative h-56 overflow-hidden sm:h-72">
-                  <img
-                    src={photos[0].src}
-                    alt="Pre-Wedding Album Cover"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
-                  />
-
-                  {/* Top Left Monogram Badge */}
-                  <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/40 bg-black/35 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-white backdrop-blur-md">
-                    <span>S &amp; A</span>
-                    <span className="text-amber-300">✦</span>
-                    <span>ALBUM</span>
-                  </div>
-
-                  {/* Top Right Photo Count Pill */}
-                  <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold text-stone-800 shadow-sm">
-                    <Images size={13} className="text-[var(--theme-accent)]" />
-                    <span>
-                      {lang === "mm" ? `ဓာတ်ပုံ ${photos.length} ပုံ` : `${photos.length} Photos`}
-                    </span>
-                  </div>
-
-                  {/* Bottom Title Overlay on Cover */}
-                  <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
-                    <div>
-                      <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-amber-200/95">
-                        THE COLLECTION
-                      </p>
-                      <h3 className="font-display mt-0.5 text-2xl font-medium text-white sm:text-3xl">
-                        Pre-Wedding Album
-                      </h3>
-                      <p className="mt-0.5 text-xs text-stone-200">
-                        {lang === "mm"
-                          ? "မင်္ဂလာအကြို အမှတ်တရပုံရိပ်များ"
-                          : "Cherished Pre-Wedding Moments"}
-                      </p>
-                    </div>
-
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--theme-accent)] px-4 py-2 text-[11px] font-semibold text-white shadow-md transition group-hover:bg-[var(--theme-accent-strong)]">
-                      <BookOpen size={14} />
-                      <span>
-                        {isAlbumOpen
-                          ? lang === "mm"
-                            ? "ပိတ်မည်"
-                            : "Close"
-                          : lang === "mm"
-                          ? "ဖွင့်ကြည့်ရန်"
-                          : "Open Album"}
-                      </span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </button>
           </div>
+          <div className="-mt-4 relative z-10">
+            <p className="font-display text-2xl font-light italic tracking-wide text-[#FFFDF7] sm:text-3xl">
+              Shin Thant &amp; Aye Myat
+            </p>
+            <p className="mt-1 text-xs tracking-[0.2em] text-[#C0CAD8]">
+              07 . 12 . 2026
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Feathered Watercolor-Edge Editorial Grid */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-14 md:grid-cols-3">
+          {photos.slice(1).map((item, idx) => {
+            const realIndex = idx + 1;
+            return (
+              <motion.div
+                key={item.src}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.65, delay: (idx % 3) * 0.08 }}
+                onClick={() => setSelectedIndex(realIndex)}
+                className="group cursor-pointer text-center"
+              >
+                {/* Soft Feathered Image (လေးထောင့်ဘောင်မာမာမရှိဘဲ နောက်ခံထဲ ပျော်ဝင်သွားမယ်) */}
+                <div className="relative aspect-[3/4] w-full overflow-hidden">
+                  <img
+                    src={item.src}
+                    alt={lang === "mm" ? item.titleMm : item.titleEn}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    style={{
+                      WebkitMaskImage:
+                        "radial-gradient(ellipse 68% 72% at 50% 48%, black 48%, transparent 98%)",
+                      maskImage:
+                        "radial-gradient(ellipse 68% 72% at 50% 48%, black 48%, transparent 98%)",
+                    }}
+                  />
+                  <div className="pointer-events-none absolute bottom-3 right-3 flex h-7 w-7 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#0E1728]/70 text-[#F4F6F9] opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
+                    <ZoomIn className="h-3.5 w-3.5" />
+                  </div>
+                </div>
+
+                {/* Editorial Caption */}
+                <div className="mt-2 px-1">
+                  <p className="text-[9.5px] font-medium tracking-[0.22em] text-[#98A8BE]">
+                    {String(realIndex).padStart(2, "0")}
+                  </p>
+                  <h3 className="font-display mt-0.5 text-sm font-medium tracking-wide text-[#F4F6F9] sm:text-base">
+                    {lang === "mm" ? item.titleMm : item.titleEn}
+                  </h3>
+                  <p className="mt-0.5 text-[10.5px] leading-relaxed text-[#C0CAD8]/75 sm:text-xs">
+                    {lang === "mm" ? item.captionMm : item.captionEn}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
-
-        {/* ================= နှိပ်ဖွင့်လိုက်မှ ပေါ်လာမည့် ပုံ ၁၀ ပုံ Collage ================= */}
-        <AnimatePresence initial={false}>
-          {isAlbumOpen && (
-            <motion.div
-              id="gallery-photos"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="pt-10">
-                <div className="grid auto-rows-[165px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 md:grid-cols-4">
-                  {photos.map((photo, index) => (
-                    <motion.button
-                      key={photo.src}
-                      type="button"
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.4, delay: index * 0.04 }}
-                      onClick={() => setActive(index)}
-                      aria-label={`View photo: ${photo.alt}`}
-                      className={`group relative overflow-hidden rounded-2xl border border-[var(--theme-accent)]/25 bg-[var(--theme-surface)] p-1.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--theme-accent)]/70 hover:shadow-md ${photo.span}`}
-                    >
-                      <div className="relative h-full w-full overflow-hidden rounded-xl bg-stone-200">
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                        />
-                        <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                          <span className="rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-stone-800 shadow-sm">
-                            <Expand size={13} />
-                          </span>
-                        </div>
-                      </div>
-                    </motion.button>
-                  ))}
-                </div>
-
-                {/* Close Album Button */}
-                <div className="mt-8 text-center">
-                  <button
-                    type="button"
-                    onClick={() => setIsAlbumOpen(false)}
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--theme-accent)]/50 bg-[var(--theme-surface)] px-6 py-2.5 text-xs font-medium text-[var(--theme-accent-strong)] shadow-sm transition hover:bg-[var(--theme-soft)]"
-                  >
-                    <ChevronUp size={15} />
-                    <span>{lang === "mm" ? "Album ပြန်ပိတ်ရန်" : "Close Album"}</span>
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
-      {/* ================= Fullscreen Interactive Lightbox Viewer ================= */}
+      {/* Fullscreen Midnight Lightbox */}
       <AnimatePresence>
-        {active !== null && (
+        {selectedIndex !== null && (
           <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Photo viewer"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setActive(null)}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-black/95 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070E1A]/95 p-4 backdrop-blur-md"
+            onClick={closeLightbox}
           >
-            <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-4 sm:px-8">
-              <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-widest text-white/90">
-                {active + 1} / {photos.length}
+            {/* Top Bar */}
+            <div
+              className="absolute inset-x-0 top-0 flex items-center justify-between px-5 py-4 text-[#F4F6F9]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <span className="rounded-full border border-[#C0CAD8]/30 bg-[#152238]/80 px-3.5 py-1 text-xs font-medium tracking-widest text-[#D6E0EE]">
+                {selectedIndex + 1} / {photos.length}
               </span>
               <button
                 type="button"
-                onClick={() => setActive(null)}
+                onClick={closeLightbox}
                 aria-label="Close gallery"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/25"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#152238]/80 text-[#F4F6F9] transition hover:border-[#FFFDF7] hover:bg-[#23385A]"
               >
-                <X size={20} />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation();
-                move(-1);
-              }}
-              aria-label="Previous photo"
-              className="absolute left-3 z-20 rounded-full border border-white/15 bg-white/10 p-3 text-white transition hover:bg-white/25 sm:left-8"
-            >
-              <ChevronLeft size={22} />
-            </button>
-
-            <motion.img
-              key={photos[active].src}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.25 }}
-              onClick={(event) => event.stopPropagation()}
-              src={photos[active].src}
-              alt={photos[active].alt}
-              className="max-h-[75vh] max-w-full rounded-xl border border-white/15 object-contain shadow-2xl"
-            />
-
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation();
-                move(1);
-              }}
-              aria-label="Next photo"
-              className="absolute right-3 z-20 rounded-full border border-white/15 bg-white/10 p-3 text-white transition hover:bg-white/25 sm:right-8"
-            >
-              <ChevronRight size={22} />
-            </button>
-
-            {/* Bottom Thumbnail Strip */}
+            {/* Main Photo */}
             <div
-              onClick={(event) => event.stopPropagation()}
-              className="mt-5 flex max-w-full gap-2 overflow-x-auto px-2 py-1"
+              className="relative flex w-full max-w-4xl items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
             >
-              {photos.map((thumb, idx) => (
-                <button
-                  key={thumb.src}
-                  type="button"
-                  onClick={() => setActive(idx)}
-                  aria-label={`Select photo ${idx + 1}`}
-                  className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border-2 transition ${
-                    idx === active
-                      ? "scale-105 border-[var(--theme-accent)] opacity-100"
-                      : "border-transparent opacity-45 hover:opacity-80"
-                  }`}
-                >
-                  <img
-                    src={thumb.src}
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              ))}
+              <button
+                type="button"
+                onClick={showPrev}
+                aria-label="Previous photo"
+                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#152238]/80 text-[#F4F6F9] backdrop-blur-sm transition hover:border-[#FFFDF7] hover:bg-[#23385A] sm:-left-14"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+
+              <div className="flex flex-col items-center">
+                <motion.img
+                  key={selectedIndex}
+                  src={photos[selectedIndex].src}
+                  alt={
+                    lang === "mm"
+                      ? photos[selectedIndex].titleMm
+                      : photos[selectedIndex].titleEn
+                  }
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.3 }}
+                  className="max-h-[70vh] w-auto rounded-2xl border border-[#C0CAD8]/35 object-contain shadow-[0_24px_60px_rgba(0,0,0,0.7)]"
+                />
+                <p className="font-display mt-4 text-lg tracking-wide text-[#FFFDF7]">
+                  {lang === "mm"
+                    ? photos[selectedIndex].titleMm
+                    : photos[selectedIndex].titleEn}
+                </p>
+                <p className="mt-0.5 text-xs text-[#C0CAD8]/80">
+                  {lang === "mm"
+                    ? photos[selectedIndex].captionMm
+                    : photos[selectedIndex].captionEn}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={showNext}
+                aria-label="Next photo"
+                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#152238]/80 text-[#F4F6F9] backdrop-blur-sm transition hover:border-[#FFFDF7] hover:bg-[#23385A] sm:-right-14"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
             </div>
           </motion.div>
         )}

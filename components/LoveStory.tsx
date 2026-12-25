@@ -57,86 +57,98 @@ export default function LoveStory() {
   return (
     <section
       id="love-story"
-      className="relative overflow-hidden bg-[var(--theme-page)] px-4 py-20 sm:px-8 sm:py-28"
+      className="relative overflow-hidden bg-[#101B2E] bg-cover bg-center px-2 py-16 sm:px-6 sm:py-24 md:px-8 md:py-28"
+      style={{
+        backgroundImage: "url('/lovestory-bg.jpg')",
+      }}
     >
-      <div className="mx-auto max-w-4xl">
+      {/* နောက်ခံပုံကို စာသားတွေနဲ့ ပိုညီအောင် ဖျော့ဖျော့လေးအုပ်ထား */}
+      <div className="pointer-events-none absolute inset-0 bg-[#0B1628]/35" />
+
+      <div className="relative z-10 mx-auto max-w-4xl">
+        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-14 text-center"
+          className="mb-10 text-center sm:mb-14 md:mb-16"
         >
-          <p className="section-kicker inline-flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
+          <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#C0CAD8] sm:text-[11px]">
+            <Sparkles className="h-3.5 w-3.5 text-[#D6E0EE]" />
             <span>OUR JOURNEY OF LOVE</span>
           </p>
-          <h2 className="font-display mt-3 text-4xl font-light text-[var(--theme-ink)] sm:text-5xl">
+          <h2 className="font-display mt-2.5 text-3xl font-light tracking-wide text-[#F4F6F9] drop-shadow-sm sm:text-4xl md:text-5xl">
             Our Love Story
           </h2>
-          <p className="mt-2 text-xs tracking-wide text-stone-500 sm:text-sm">
+          <p className="mt-2 text-[11px] tracking-wide text-[#98A8BE] sm:text-sm">
             {lang === "mm"
               ? "မောင်နှံတို့၏ ချစ်ခရီးလမ်း မှတ်တိုင်များ"
               : "Cherished milestones on our path to forever"}
           </p>
-          <div className="mx-auto mt-4 flex items-center justify-center gap-2">
-            <span className="h-[1px] w-10 bg-[var(--theme-accent)]/50" />
-            <Heart className="h-3 w-3 fill-[var(--theme-accent)] text-[var(--theme-accent)]" />
-            <span className="h-[1px] w-10 bg-[var(--theme-accent)]/50" />
+          <div className="mx-auto mt-4 flex items-center justify-center gap-3">
+            <span className="h-[1px] w-10 bg-[#C0CAD8]/45 sm:w-12" />
+            <Heart className="h-3 w-3 fill-[#C0CAD8] text-[#C0CAD8] sm:h-3.5 sm:w-3.5" />
+            <span className="h-[1px] w-10 bg-[#C0CAD8]/45 sm:w-12" />
           </div>
         </motion.div>
 
+        {/* Timeline (ဖုန်း + လက်ပ်တော့ နှစ်မျိုးလုံး ဘေးချင်းယှဉ် တွဲပေါ်မယ်) */}
         <div className="relative">
+          {/* Center Glowing Vertical Line */}
           <div
             aria-hidden="true"
-            className="absolute bottom-4 left-5 top-4 w-[1.5px] bg-gradient-to-b from-transparent via-[var(--theme-accent)]/50 to-transparent md:left-1/2 md:-translate-x-1/2"
+            className="absolute bottom-4 left-1/2 top-4 w-[1.5px] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#C0CAD8]/60 to-transparent"
           />
 
-          <div className="space-y-12 md:space-y-16">
+          <div className="space-y-8 sm:space-y-12 md:space-y-16">
             {milestones.map((item, index) => {
               const isEven = index % 2 === 0;
               return (
                 <motion.div
                   key={item.titleEn}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.65, delay: 0.1 }}
-                  className={`relative flex flex-col pl-14 md:flex-row md:items-center md:pl-0 ${
-                    isEven ? "md:flex-row" : "md:flex-row-reverse"
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.65, delay: 0.08 }}
+                  className={`relative flex items-center ${
+                    isEven ? "flex-row" : "flex-row-reverse"
                   }`}
                 >
-                  <div className="absolute left-5 top-6 z-10 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full border border-[var(--theme-accent)] bg-[var(--theme-surface)] shadow-sm md:left-1/2 md:top-1/2 md:-translate-y-1/2">
-                    <Heart className="h-3 w-3 fill-[var(--theme-accent)] text-[var(--theme-accent)]" />
+                  {/* Timeline Heart Node (အမြဲတမ်း အလယ်တည့်တည့်) */}
+                  <div className="absolute left-1/2 top-1/2 z-10 flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#C0CAD8]/80 bg-[#162238] shadow-[0_0_12px_rgba(192,202,216,0.4)] sm:h-7 sm:w-7 md:h-8 md:w-8">
+                    <Heart className="h-2.5 w-2.5 fill-[#D6E0EE] text-[#D6E0EE] sm:h-3 sm:w-3 md:h-3.5 md:w-3.5" />
                   </div>
 
-                  <div className="w-full md:w-1/2 md:px-8">
-                    <div className="group overflow-hidden rounded-3xl border border-[var(--theme-accent)]/35 bg-[var(--theme-surface)] p-2 shadow-sm transition hover:border-[var(--theme-accent)] hover:shadow-md">
-                      <div className="relative h-52 overflow-hidden rounded-2xl sm:h-60">
+                  {/* Photo Frame (ဘယ်/ညာ တစ်ခြမ်း) */}
+                  <div className="w-1/2 px-3 sm:px-5 md:px-8">
+                    <div className="group overflow-hidden rounded-xl border border-[#C0CAD8]/35 bg-[#162238]/60 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-sm transition duration-300 hover:border-[#C0CAD8]/75 sm:rounded-2xl sm:p-1.5 md:rounded-3xl md:p-2">
+                      <div className="relative h-32 overflow-hidden rounded-lg sm:h-48 sm:rounded-xl md:h-64 md:rounded-2xl">
                         <img
                           src={item.image}
                           alt={lang === "mm" ? item.titleMm : item.titleEn}
                           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                           loading="lazy"
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1628]/45 via-transparent to-transparent" />
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-4 w-full md:mt-0 md:w-1/2 md:px-8">
+                  {/* Glassmorphism Story Card (ဘယ်/ညာ တစ်ခြမ်း) */}
+                  <div className="w-1/2 px-3 sm:px-5 md:px-8">
                     <div
-                      className={`rounded-3xl border border-[var(--theme-accent)]/30 bg-[var(--theme-surface)]/80 p-6 shadow-sm backdrop-blur-sm ${
-                        isEven ? "md:text-left" : "md:text-right"
+                      className={`rounded-xl border border-[#C0CAD8]/30 bg-[#162238]/75 p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md transition duration-300 hover:border-[#C0CAD8]/60 sm:rounded-2xl sm:p-4 md:rounded-3xl md:p-7 ${
+                        isEven ? "text-left" : "text-right"
                       }`}
                     >
-                      <span className="inline-block rounded-full bg-[var(--theme-soft)] px-3.5 py-1 text-[11px] font-medium text-[var(--theme-accent-strong)]">
+                      <span className="inline-block rounded-full border border-[#C0CAD8]/35 bg-[#23334e]/85 px-2 py-0.5 text-[8.5px] font-medium leading-tight tracking-wide text-[#D6E0EE] sm:px-3 sm:py-1 sm:text-[10px] md:text-[11px]">
                         {lang === "mm" ? item.dateMm : item.dateEn}
                       </span>
-                      <h3 className="mt-3 text-lg font-bold text-stone-900 sm:text-xl">
+                      <h3 className="mt-1.5 text-[11px] font-bold leading-snug tracking-wide text-[#FFFDF7] sm:mt-2.5 sm:text-sm md:mt-3.5 md:text-xl">
                         {lang === "mm" ? item.titleMm : item.titleEn}
                       </h3>
-                      <p className="mt-2.5 text-xs leading-7 text-stone-600 sm:text-sm sm:leading-7">
+                      <p className="mt-1 text-[9.5px] leading-relaxed text-[#D6E0EE]/90 sm:mt-2 sm:text-xs sm:leading-6 md:mt-2.5 md:text-sm md:leading-7">
                         {lang === "mm" ? item.descMm : item.descEn}
                       </p>
                     </div>
