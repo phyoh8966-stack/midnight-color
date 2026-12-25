@@ -152,10 +152,9 @@ export default function Hero({
 
   return (
     <section
-  onClick={handlePlayVideo}
-  className="relative flex h-[600px] w-full cursor-pointer flex-col overflow-hidden bg-[#0F1B30] text-center text-white"
->
-
+      onClick={handlePlayVideo}
+      className="relative flex min-h-[100dvh] w-full cursor-pointer flex-col overflow-hidden bg-[#0F1B30] text-center text-white"
+    >
       {/* Background Video */}
       <video
         ref={videoRef}
@@ -189,8 +188,8 @@ export default function Hero({
 
       {/* Video မဖွင့်ရသေးခင် အောက်ခြေခလုတ် */}
       {!hasStarted && !showContent && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex justify-center">
-          <span className="rounded-full border border-[#C0CAD8]/60 bg-[#162238]/85 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#F4F6F9] shadow-md backdrop-blur-sm">
+        <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 flex justify-center">
+          <span className="rounded-full border border-[#C0CAD8]/80 bg-[#162238]/90 px-8 py-3 text-sm font-medium tracking-[0.18em] text-[#F4F6F9] shadow-xl backdrop-blur-md">
             {lang === "mm" ? "ဖိတ်စာဖွင့်ရန် နှိပ်ပါ" : "TAP TO OPEN"}
           </span>
         </div>

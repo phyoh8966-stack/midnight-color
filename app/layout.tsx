@@ -4,11 +4,8 @@ import "./globals.css";
 const SITE_URL = "https://midnight-color.vercel.app";
 
 export const viewport: Viewport = {
-  width: 1024, // ဖုန်းမှာလည်း လက်ပ်တော့အကျယ်အတိုင်း ချုံ့ပြမယ်
-  initialScale: 0.4, // ဖုန်းမျက်နှာပြင်နဲ့ ကွက်တိဝင်အောင် စဖွင့်ချိန် zoom
-  minimumScale: 0.25,
-  maximumScale: 3,
-  userScalable: true, // လက်နဲ့ ဆွဲချဲ့ကြည့်လို့ရမယ်
+  width: "device-width",
+  initialScale: 1,
 };
 
 export const metadata: Metadata = {
