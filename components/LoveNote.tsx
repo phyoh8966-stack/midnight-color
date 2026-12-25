@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
 export default function LoveNote() {
@@ -10,43 +9,48 @@ export default function LoveNote() {
   return (
     <section
       id="love-note"
-      className="relative flex min-h-[600px] items-center justify-center overflow-hidden bg-[#0E1728] bg-cover bg-center px-4 py-20 sm:min-h-[680px] sm:px-6 sm:py-24"
+      className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#0E1728] bg-cover bg-center bg-no-repeat px-4 py-16 sm:min-h-[680px]"
       style={{
         backgroundImage: "url('/love-note-frame.jpg')",
       }}
     >
-      {/* အဖြူရောင်ကတ်မပါဘဲ နောက်ခံစာရွက်ပေါ် တိုက်ရိုက်ရေးထားသလို ပေါ်မယ့် စာသား */}
+      {/* 9:16 စာရွက်အကွက်အတွင်း ကွက်တိဝင်မယ့် စာသား */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 mx-auto w-full max-w-[300px] px-4 pt-12 pb-6 text-center sm:max-w-[350px] sm:pt-14 sm:pb-8"
+        className="relative z-10 mx-auto w-[48%] max-w-[215px] pt-10 pb-2 text-center sm:w-full sm:max-w-[300px] sm:pt-14 sm:pb-6"
       >
-      
         {/* ခေါင်းစဉ် */}
-        <h2 className="font-display text-xl font-bold tracking-wide text-[#101B2E] sm:text-2xl">
+        <h2 className="font-display text-[14px] font-bold tracking-wide text-[#101B2E] sm:text-xl">
           {lang === "mm" ? "ကျေးဇူးတင်လွှာ" : "A Note of Gratitude"}
         </h2>
 
-        <div className="mx-auto my-3 h-[1px] w-14 bg-[#B8934A]/60" />
+        <div className="mx-auto my-2 h-[1px] w-10 bg-[#B8934A]/60 sm:my-3 sm:w-14" />
 
         {/* ကျေးဇူးတင်စကား */}
-        <p className="text-xs leading-[1.85] text-[#2C3A4F] sm:text-[13.5px] sm:leading-[1.9]">
+        <p className="text-[9px] leading-[1.75] text-[#2C3A4F] sm:text-[12.5px] sm:leading-[1.85]">
           {lang === "mm"
             ? "ဘုရားသခင်၏ ကျေးဇူးတော်နှင့် ကောင်းချီးမင်္ဂလာအောက်တွင် ကျွန်ုပ်တို့နှစ်ဦး၏ ဘဝခရီးသစ်ကို စတင်လျှောက်လှမ်းမည့် ဤမင်္ဂလာနေ့ရက်မြတ်သို့ မေတ္တာစေတနာအပြည့်ဖြင့် ကြွရောက်ချီးမြှင့် ဆုတောင်းမေတ္တာပို့သပေးကြပါသော နှစ်ဖက်မိဘဆွေမျိုး မိတ်သဟာယ အပေါင်းတို့အား လှိုက်လှဲစွာ အထူးကျေးဇူးတင်ရှိအပ်ပါသည်။"
             : "By God’s grace and blessings, as we begin our new journey together, we extend our heartfelt gratitude to our beloved parents, relatives, and friends for gracing our wedding day with your presence, love, and prayers."}
         </p>
 
         {/* အောက်ခြေ မောင်နှံစာသား */}
-        <div className="mt-5 border-t border-[#B8934A]/30 pt-4">
-          <p className="text-[11px] font-medium tracking-[0.12em] text-[#B8934A]">
+        <div className="mt-3 border-t border-[#B8934A]/30 pt-2 sm:mt-5 sm:pt-3.5">
+          <p className="text-[8.5px] font-medium tracking-[0.08em] text-[#B8934A] sm:text-[11px]">
             {lang === "mm" ? "မေတ္တာမင်္ဂလာအဖြာဖြာဖြင့်" : "With Love & Blessings,"}
           </p>
-          <p className="font-display mt-1.5 text-sm font-bold text-[#101B2E] sm:text-base">
-            {lang === "mm"
-              ? "မောင်ရှင်းသန့်ကိုကို နှင့် မအေးမြတ်နိုးမင်း"
-              : "Mg Shin Thant Ko Ko & Ma Aye Myat Noe Min"}
+          <p className="font-display mt-1 text-[9.5px] font-bold leading-snug text-[#101B2E] sm:text-[13.5px]">
+            {lang === "mm" ? (
+              <>
+                မောင်ရှင်းသန့်ကိုကို
+                <br />
+                နှင့် မအေးမြတ်နိုးမင်း
+              </>
+            ) : (
+              "Mg Shin Thant Ko Ko & Ma Aye Myat Noe Min"
+            )}
           </p>
         </div>
       </motion.div>
