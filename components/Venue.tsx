@@ -103,7 +103,7 @@ export default function Venue() {
                 {/* Time */}
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C0CAD8]">
-                    <Clock className="h-3.5 w-3.5 text-[#D6E0EE]" />
+                    <Clock className="h-4 w-4 text-[#FFFDF7]" />
                     <span>{lang === "mm" ? "အခမ်းအနား အချိန်" : "Time"}</span>
                   </div>
                   <p className="mt-1.5 text-sm font-medium text-[#F4F6F9] sm:text-base">
@@ -118,10 +118,12 @@ export default function Venue() {
                 {/* Venue */}
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C0CAD8]">
-                    <MapPin className="h-3.5 w-3.5 text-[#D6E0EE]" />
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#1D2F4D]">
+                      <MapPin className="h-3.5 w-3.5 text-[#FFFDF7]" />
+                    </span>
                     <span>{lang === "mm" ? "ကျင်းပမည့် နေရာ" : "Venue"}</span>
                   </div>
-                  <h3 className="font-display mt-1 text-2xl font-semibold tracking-wide text-[#FFFDF7]">
+                  <h3 className="font-display mt-1.5 text-2xl font-semibold tracking-wide text-[#FFFDF7]">
                     Ceremon Ballroom
                   </h3>
                   <p className="mt-0.5 text-xs text-[#98A8BE] sm:text-sm">
@@ -139,9 +141,11 @@ export default function Venue() {
                 href={mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2.5 rounded-full border border-[#C0CAD8]/70 bg-gradient-to-r from-[#1D2F4D] via-[#263C61] to-[#1D2F4D] px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F4F6F9] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-[1.03] hover:border-[#FFFDF7] hover:shadow-[0_0_24px_rgba(192,202,216,0.3)] active:scale-95"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#C0CAD8]/75 bg-gradient-to-r from-[#1D2F4D] via-[#263C61] to-[#1D2F4D] px-8 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFFDF7] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-300 hover:scale-[1.03] hover:border-[#FFFDF7] hover:shadow-[0_0_24px_rgba(192,202,216,0.35)] active:scale-95"
               >
-                <Navigation className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FFFDF7]/15 text-[#FFFDF7]">
+                  <Navigation className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
                 <span>
                   {lang === "mm"
                     ? "မြေပုံတွင် လမ်းညွှန်ကြည့်ရန်"

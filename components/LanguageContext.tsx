@@ -41,14 +41,14 @@ export function LanguageToggleButton() {
       type="button"
       onClick={toggleLang}
       aria-label="Switch language between Myanmar and English"
-      className="fixed right-4 top-4 z-50 inline-flex items-center gap-1.5 rounded-full border border-[var(--theme-accent)]/60 bg-[var(--theme-surface)]/95 px-3.5 py-1.5 text-xs font-semibold text-[var(--theme-accent-strong)] shadow-md backdrop-blur-md transition hover:scale-105 hover:border-[var(--theme-accent)] hover:bg-[var(--theme-soft)] active:scale-95"
+      className="fixed right-4 top-4 z-50 inline-flex items-center gap-1.5 rounded-full border border-[#C0CAD8]/75 bg-[#0E1728]/90 px-3.5 py-1.5 text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition hover:scale-105 hover:border-white active:scale-95"
     >
-      <Globe className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
-      <span className={lang === "mm" ? "text-stone-900 font-bold" : "text-stone-400"}>
+      <Globe className="h-3.5 w-3.5 text-[#D6E0EE]" />
+      <span className={lang === "mm" ? "font-bold text-white" : "font-normal text-[#94A3B8]"}>
         မြန်မာ
       </span>
-      <span className="text-stone-300">|</span>
-      <span className={lang === "en" ? "text-stone-900 font-bold" : "text-stone-400"}>
+      <span className="text-[#C0CAD8]/50">|</span>
+      <span className={lang === "en" ? "font-bold text-white" : "font-normal text-[#94A3B8]"}>
         EN
       </span>
     </button>

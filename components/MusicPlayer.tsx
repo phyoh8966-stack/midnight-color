@@ -57,24 +57,24 @@ export default function MusicPlayer() {
         playsInline
       />
 
-      {/* အပေါ်ဘက် Google Maps GPS ခလုတ် (ဓာတ်ပြားခလုတ် အပေါ်တည့်တည့်) */}
-      <div className="rounded-full border border-stone-200/80 bg-white/85 p-1.5 shadow-md backdrop-blur-md">
+      {/* အပေါ်ဘက် Google Maps GPS ခလုတ် (Midnight Luxury Theme) */}
+      <div className="rounded-full border border-[#C0CAD8]/75 bg-[#0E1728]/90 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md">
         <a
           href={GOOGLE_MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open venue location in Google Maps"
           title="မင်္ဂလာခန်းမ တည်နေရာကြည့်ရန်"
-          className="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--theme-accent)] text-white shadow-sm transition hover:scale-105 active:scale-95"
+          className="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#1D2F4D] text-[#FFFDF7] shadow-sm transition hover:scale-105 hover:border-[#FFFDF7] hover:bg-[#263C61] active:scale-95"
         >
           <MapPin size={18} />
         </a>
       </div>
 
-      {/* အောက်ဘက် ဓာတ်ပြားပုံ သီချင်းခလုတ် */}
-      <div className="flex items-center gap-2 rounded-full border border-stone-200/80 bg-white/85 p-1.5 shadow-md backdrop-blur-md transition-all duration-300">
+      {/* အောက်ဘက် ဓာတ်ပြားပုံ သီချင်းခလုတ် (Midnight Luxury Theme) */}
+      <div className="flex items-center gap-2 rounded-full border border-[#C0CAD8]/75 bg-[#0E1728]/90 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300">
         {showLabel && (
-          <span className="sr-only text-[11px] font-medium text-stone-700 sm:not-sr-only sm:pl-2.5 sm:pr-1">
+          <span className="sr-only text-[11px] font-medium text-[#F4F6F9] sm:not-sr-only sm:pl-2.5 sm:pr-1">
             {isPlaying ? "မင်္ဂလာတေးသံ ဖွင့်ထားပါသည်" : "မင်္ဂလာတေးသံ နားဆင်ရန်"}
           </span>
         )}
@@ -82,7 +82,7 @@ export default function MusicPlayer() {
         <button
           type="button"
           onClick={toggleMusic}
-          className="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--theme-accent)] text-white shadow-sm transition hover:scale-105 active:scale-95"
+          className="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C0CAD8]/40 bg-[#1D2F4D] text-[#FFFDF7] shadow-sm transition hover:scale-105 hover:border-[#FFFDF7] hover:bg-[#263C61] active:scale-95"
           aria-label={isPlaying ? "Pause wedding music" : "Play wedding music"}
         >
           <Disc3 size={18} className={isPlaying ? "animate-spin" : ""} />
